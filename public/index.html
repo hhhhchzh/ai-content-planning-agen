@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Content Planning Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="AI Content Planning Agent home">
+        <span class="brand-mark">A</span>
+        <span>Content Agent</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#demo">Demo</a>
+        <a href="#workflow">工作流</a>
+        <a href="#case-study">复盘</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow">作品集 AI 工具</p>
+          <h1>AI Content Planning Agent</h1>
+          <p class="hero-subtitle">AI 新媒体内容策划助手</p>
+          <p class="hero-lead">从一个主题出发，生成结构化的新媒体内容策划方案。</p>
+          <div class="tag-row" aria-label="Project tags">
+            <span>AI Workflow</span>
+            <span>AIGC</span>
+            <span>新媒体内容</span>
+            <span>OpenAI-compatible API</span>
+            <span>VPS Ready</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#demo">体验 Demo</a>
+            <a class="button soft" href="#workflow">查看工作流</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Product preview">
+          <div class="panel-top">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-card active">
+            <small>输入</small>
+            <strong>主题 + 用户 + 平台</strong>
+          </div>
+          <div class="preview-card">
+            <small>工作流</small>
+            <strong>定位分析 → 选题 → 脚本 → 视觉 Prompt</strong>
+          </div>
+          <div class="preview-card">
+            <small>输出</small>
+            <strong>结构化卡片 + Markdown 复制</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo section" id="demo">
+        <div class="section-heading">
+          <p class="eyebrow">Demo 工作台</p>
+          <h2>内容输入面板 + 生成结果工作区</h2>
+        </div>
+
+        <div class="demo-grid">
+          <form class="input-panel glass-panel" id="plannerForm">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">输入</p>
+                <h3>内容输入面板</h3>
+              </div>
+              <span class="panel-pill">v0.5</span>
+            </div>
+
+            <div class="control-group">
+              <div class="group-label">示例主题</div>
+              <p class="form-hint preset-hint">点击后仅填充内容方向，不会覆盖平台、风格和语言设置。</p>
+              <div class="preset-row">
+                <button type="button" class="preset-pill" data-preset="job">求职作品集</button>
+                <button type="button" class="preset-pill" data-preset="brand">个人品牌</button>
+                <button type="button" class="preset-pill" data-preset="product">产品发布</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>账号定位</span>
+              <textarea name="accountPositioning" rows="4" maxlength="200" required>面向想转型 AI 内容运营的新人，分享可执行的 AI 工具、内容策划流程和作品集方法。</textarea>
+            </label>
+
+            <div class="control-group">
+              <div class="group-label">目标平台</div>
+              <input type="hidden" name="platform" value="小红书" data-segment-input="platform" />
+              <div class="segmented-control" role="group" aria-label="Platform">
+                <button type="button" class="segment active" data-segment="platform" data-value="小红书">小红书</button>
+                <button type="button" class="segment" data-segment="platform" data-value="抖音">抖音</button>
+                <button type="button" class="segment" data-segment="platform" data-value="B站">B站</button>
+                <button type="button" class="segment" data-segment="platform" data-value="公众号">公众号</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>内容主题</span>
+              <input name="topic" maxlength="200" value="用 AI 搭建新媒体内容策划流程" required />
+            </label>
+
+            <label class="field">
+              <span>目标用户</span>
+              <input name="targetAudience" maxlength="200" value="想进入新媒体、AIGC 或互联网内容岗位的求职者" required />
+            </label>
+
+            <div class="control-group">
+              <div class="group-label">内容风格</div>
+              <input type="hidden" name="style" value="专业" data-segment-input="style" />
+              <div class="option-list" role="group" aria-label="Tone">
+                <button type="button" class="option-item active" data-segment="style" data-value="专业">专业</button>
+                <button type="button" class="option-item" data-segment="style" data-value="口语">口语</button>
+                <button type="button" class="option-item" data-segment="style" data-value="犀利">犀利</button>
+                <button type="button" class="option-item" data-segment="style" data-value="温柔">温柔</button>
+                <button type="button" class="option-item" data-segment="style" data-value="干货">干货</button>
+                <button type="button" class="option-item" data-segment="style" data-value="种草">种草</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-label">生成语言</div>
+              <input type="hidden" name="outputLanguage" value="中文" data-segment-input="outputLanguage" />
+              <div class="segmented-control" role="group" aria-label="Output language">
+                <button type="button" class="segment active" data-segment="outputLanguage" data-value="中文">中文</button>
+                <button type="button" class="segment" data-segment="outputLanguage" data-value="English">English</button>
+                <button type="button" class="segment" data-segment="outputLanguage" data-value="Bilingual">Bilingual</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button primary" type="submit" id="generateButton">生成内容方案</button>
+              <button class="button soft" type="button" id="clearButton">清空</button>
+            </div>
+            <p class="form-hint">Mock 和 API Mode 由服务端配置控制。</p>
+          </form>
+
+          <section class="output-panel glass-panel" id="outputWorkspace" aria-live="polite">
+            <div class="output-toolbar">
+              <div>
+                <p class="eyebrow">输出</p>
+                <h3>生成结果工作区</h3>
+              </div>
+              <button class="button small" type="button" id="copyButton" disabled>Copy Markdown</button>
+            </div>
+            <div class="status" id="statusBox">填写左侧信息后，生成结构化内容方案。</div>
+            <div class="result" id="resultBox"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="workflow section" id="workflow">
+        <div class="section-heading">
+          <p class="eyebrow">工作流</p>
+          <h2>从输入到发布的结构化路径</h2>
+        </div>
+        <div class="workflow-grid">
+          <article><span>01</span><h3>用户输入</h3><p>账号、平台、主题、用户、风格和生成语言。</p></article>
+          <article><span>02</span><h3>内容定位分析</h3><p>明确内容角度、用户痛点和平台适配方式。</p></article>
+          <article><span>03</span><h3>选题生成</h3><p>生成适合平台表达的内容方向。</p></article>
+          <article><span>04</span><h3>脚本与文案</h3><p>把选题转化为标题、脚本和社媒文案。</p></article>
+          <article><span>05</span><h3>视觉 Prompt</h3><p>准备封面文案和 AI 图片 Prompt。</p></article>
+          <article><span>06</span><h3>发布计划</h3><p>形成轻量的三天内容发布节奏。</p></article>
+        </div>
+      </section>
+
+      <section class="project-value section">
+        <div class="section-heading">
+          <p class="eyebrow">项目价值</p>
+          <h2>这个作品集项目证明了什么</h2>
+        </div>
+        <div class="value-grid">
+          <article>理解新媒体内容生产流程</article>
+          <article>能设计结构化 Prompt 工作流</article>
+          <article>能把 AI API 封装成可用 Web 工具</article>
+          <article>具备基础全栈实现能力</article>
+          <article>具备服务端密钥安全意识</article>
+          <article>具备 VPS 部署准备能力</article>
+        </div>
+      </section>
+
+      <section class="security-note section">
+        <div class="security-card">
+          <p class="eyebrow">安全说明</p>
+          <div class="security-list">
+            <span>Provider 凭据只保存在服务端</span>
+            <span>.env 不提交到 GitHub</span>
+            <span>Mock Demo Mode 可安全演示</span>
+            <span>不做用户追踪和统计</span>
+            <span>已启用访问频率限制</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study section" id="case-study">
+        <div class="section-heading">
+          <p class="eyebrow">项目复盘</p>
+          <h2>从内容痛点到可用的 AI 工作流</h2>
+        </div>
+        <div class="case-grid">
+          <article>
+            <span>问题</span>
+            <p>新媒体内容生产中，选题、标题、脚本、封面文案和视觉 Prompt 需要反复生成，效率低且缺少结构化流程。</p>
+          </article>
+          <article>
+            <span>方案</span>
+            <p>我设计了一个 AI 内容策划工作流，把内容生产拆成账号定位、用户分析、选题生成、标题生成、脚本生成、视觉 Prompt 生成和发布计划。</p>
+          </article>
+          <article>
+            <span>我的角色</span>
+            <p>我负责需求拆解、Prompt 结构设计、页面设计、结果格式设计、后端接口封装和部署准备。</p>
+          </article>
+          <article>
+            <span>技术栈</span>
+            <p>HTML / CSS / JavaScript / Node.js / Express / OpenAI-compatible API / VPS / Nginx / PM2</p>
+          </article>
+          <article class="wide">
+            <span>结果</span>
+            <p>完成了一个可在线演示的 AI 内容策划工具，可以从一个主题生成完整的新媒体内容方案。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="#" aria-label="GitHub placeholder">GitHub</a>
+      <a href="#" aria-label="Portfolio placeholder">Portfolio</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

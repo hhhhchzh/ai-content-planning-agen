@@ -1,0 +1,6 @@
+.env
+node_modules/
+logs/
+gitdb/
+npm-debug.log*
+.DS_Store

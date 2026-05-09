@@ -1,0 +1,27 @@
+{
+  "name": "ai-content-planning-agent",
+  "version": "1.0.0",
+  "description": "AI Content Planning Agent - a portfolio-ready AI new media content planning assistant.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "ai",
+    "content-planning",
+    "aigc",
+    "new-media",
+    "portfolio"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "openai": "^4.104.0"
+  }
+}
